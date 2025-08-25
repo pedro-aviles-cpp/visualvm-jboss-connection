@@ -9,7 +9,7 @@ services:
       - "7090:9990" # puerto de conexion a visualvm
       - "7032:5432"
       
-    entrypoint: sh -c "/opt/jboss/wildfly/bin/standalone.sh -b 0.0.0.0 -bmanagement 0.0.0.0 --debug 9010"
+    entrypoint: sh -c "/opt/jboss/wildfly/bin/standalone.sh -b 0.0.0.0 -bmanagement 0.0.0.0"
     post_start:
       - command: sh -c "/opt/jboss/wildfly/bin/add-user.sh -u 'pedro' -p 'pedro' -g 'admin'"
 networks:
