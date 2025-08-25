@@ -1,0 +1,23 @@
+services:
+  wildlfly:
+    image: quay.io/wildfly/wildfly:35.0.1.Final-jdk21 
+    container_name: visualvmconnection
+    networks:
+      - visualvm-network
+    ports:
+      - "7080:8080"
+      - "7090:9990" # puerto de conexion a visualvm
+      - "7032:5432"
+      
+    entrypoint: sh -c "/opt/jboss/wildfly/bin/standalone.sh -b 0.0.0.0 -bmanagement 0.0.0.0 --debug 9010"
+    post_start:
+      - command: sh -c "/opt/jboss/wildfly/bin/add-user.sh -u 'pedro' -p 'pedro' -g 'admin'"
+networks:
+  visualvm-network:
+
+
+# 1er paso se copia el jar de jboss client -> podman cp visualvmconnection:/opt/jboss/wildfly/bin/client/jboss-client.jar ./
+# 2do paso se inicia visualvm se copia al path de visualvm -> ./bin/visualvm -cp:a jboss-client.jar
+# 3ro se usa la url de conexion -> service:jmx:remote+http://0.0.0.0:7090
+# 4to se usa el usuario y password creado en el post_start
+#
